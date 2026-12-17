@@ -31,6 +31,20 @@ class PotentialFieldTest(unittest.TestCase):
                 self.assertGreater(omega * expected_sign, 0.0)
                 self.assertLess(v, potential_field_command(self.pose, self.goal, self.clear_scan)[0])
 
+    def test_strong_field_reacts_to_more_distant_obstacles(self):
+        self.clear_scan[3] = 0.72
+        _, normal_turn = potential_field_command(self.pose, self.goal, self.clear_scan)
+        _, strong_turn = potential_field_command(self.pose, self.goal, self.clear_scan, mode="field-strong")
+        self.assertAlmostEqual(normal_turn, 0.0)
+        self.assertLess(strong_turn, 0.0)
+
+    def test_strong_field_turns_further_away_at_the_same_distance(self):
+        self.clear_scan[3] = 0.50
+        _, normal_turn = potential_field_command(self.pose, self.goal, self.clear_scan)
+        _, strong_turn = potential_field_command(self.pose, self.goal, self.clear_scan, mode="field-strong")
+        self.assertLess(strong_turn, normal_turn)
+        self.assertLess(normal_turn, 0.0)
+
     def test_close_obstacle_ahead_stops_forward_motion(self):
         self.clear_scan[0] = 0.0
         v, omega = potential_field_command(self.pose, self.goal, self.clear_scan)

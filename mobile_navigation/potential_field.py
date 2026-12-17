@@ -12,12 +12,20 @@ MAX_LINEAR_SPEED = 0.25
 MAX_ANGULAR_SPEED = 1.5
 TURN_GAIN = 2.0
 
+FIELD_SETTINGS = {
+    "field": (INFLUENCE_RADIUS_M, REPULSION_GAIN),
+    "field-strong": (0.80, 0.09),
+}
+
 
 def potential_field_command(
     pose: tuple[float, float, float],
     goal: tuple[float, float],
     ranges: Sequence[float],
+    *,
+    mode: str = "field",
 ) -> tuple[float, float]:
+    influence_radius, repulsion_gain = FIELD_SETTINGS[mode]
     if len(ranges) != LIDAR_RAY_COUNT:
         raise ValueError(f"expected {LIDAR_RAY_COUNT} lidar ranges")
     if not all(math.isfinite(value) for value in (*pose, *goal)):
@@ -34,11 +42,11 @@ def potential_field_command(
     field_x = math.cos(goal_angle)
     field_y = math.sin(goal_angle)
     for angle, measured_range in zip(LIDAR_ANGLES, ranges):
-        if not math.isfinite(measured_range) or not 0 <= measured_range < INFLUENCE_RADIUS_M:
+        if not math.isfinite(measured_range) or not 0 <= measured_range < influence_radius:
             continue
 
         distance = max(measured_range, MIN_RANGE_M)
-        strength = REPULSION_GAIN * (1 / distance - 1 / INFLUENCE_RADIUS_M) / distance**2
+        strength = repulsion_gain * (1 / distance - 1 / influence_radius) / distance**2
         field_x -= strength * math.cos(angle)
         field_y -= strength * math.sin(angle)
 

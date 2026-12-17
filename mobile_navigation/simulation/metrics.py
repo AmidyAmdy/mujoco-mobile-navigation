@@ -2,7 +2,7 @@
 import math
 import mujoco as mj
 from mobile_navigation.astar import astar, path_to_world
-from mobile_navigation.potential_field import GOAL_TOLERANCE_M, potential_field_command
+from mobile_navigation.potential_field import FIELD_SETTINGS, GOAL_TOLERANCE_M, potential_field_command
 from mobile_navigation.pure_pursuit import PurePursuit
 from .scene import load, cell, ORIGIN, STEP
 from .adapter import MujocoRobot
@@ -27,6 +27,7 @@ def trial(job):
     robot = MujocoRobot(m, d)
     parts = {i for i in range(m.ngeom) if m.geom_bodyid[i] != 0}
     follower = None
+    radius, gain = FIELD_SETTINGS.get(mode, (None, None))
     if mode == 'astar':
         cells = astar(grid.tolist(), cell(start), cell(goal))
         if not cells:
@@ -34,7 +35,7 @@ def trial(job):
         path = path_to_world(cells, origin=ORIGIN, resolution=STEP)
         path[-1] = goal
         follower = PurePursuit(path)
-    elif mode != 'field':
+    elif mode not in FIELD_SETTINGS:
         raise ValueError(mode)
 
     limit = round(60 / m.opt.timestep)
@@ -56,7 +57,7 @@ def trial(job):
         if k % 10 == 0:
             pose = robot.pose()
             robot.set_twist(*(follower.command(pose) if follower else
-                              potential_field_command(pose, goal, robot.lidar_ranges())))
+                              potential_field_command(pose, goal, robot.lidar_ranges(), mode=mode)))
         if err <= GOAL_TOLERANCE_M or k == limit:
             mj.mj_forward(m, d)
         else:
@@ -73,4 +74,4 @@ def trial(job):
                 yaw_deg=degrees, goal_x=goal[0], goal_y=goal[1], status=status,
                 seconds=round(k*m.opt.timestep, 4), length_m=round(length, 5),
                 collisions=int(status == 'COLLISION'), clearance_m=round(max(0.,gap), 6),
-                error_m=round(err, 6)), trace
+                error_m=round(err, 6), influence_radius_m=radius, repulsion_gain=gain), trace

@@ -7,7 +7,7 @@ from contextlib import nullcontext
 import mujoco as mj
 
 from mobile_navigation.astar import astar, path_to_world
-from mobile_navigation.potential_field import GOAL_TOLERANCE_M, potential_field_command
+from mobile_navigation.potential_field import FIELD_SETTINGS, GOAL_TOLERANCE_M, potential_field_command
 from mobile_navigation.pure_pursuit import PurePursuit
 from .adapter import MujocoRobot
 from .scene import load, cell, ORIGIN, STEP
@@ -25,7 +25,7 @@ def run(scene, mode, headless=True, start=None, goal=None, yaw=0.):
         path = path_to_world(cells, origin=ORIGIN, resolution=STEP)
         path[-1] = goal
         follower = PurePursuit(path)
-    elif mode != "field":
+    elif mode not in FIELD_SETTINGS:
         raise ValueError(mode)
 
     context = nullcontext()
@@ -64,7 +64,7 @@ def run(scene, mode, headless=True, start=None, goal=None, yaw=0.):
                     time.sleep(max(0., t0 + data.time - time.monotonic()))
                 pose = robot.pose()
                 command = (follower.command(pose) if follower else
-                           potential_field_command(pose, goal, robot.lidar_ranges()))
+                           potential_field_command(pose, goal, robot.lidar_ranges(), mode=mode))
                 robot.set_twist(*command)
             mj.mj_step(model, data)
             mj.mj_forward(model, data)
@@ -78,7 +78,7 @@ def run(scene, mode, headless=True, start=None, goal=None, yaw=0.):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--scene", choices=["easy", "medium", "deadend"], default="easy")
-    parser.add_argument("--mode", choices=["field", "astar"], default="field")
+    parser.add_argument("--mode", choices=(*FIELD_SETTINGS, "astar"), default="field")
     parser.add_argument("--headless", action="store_true")
     parser.add_argument("--start", nargs=2, type=float)
     parser.add_argument("--goal", nargs=2, type=float)
