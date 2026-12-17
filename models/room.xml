@@ -1,0 +1,10 @@
+<mujoco>
+    <worldbody>
+        <light pos="0 0 4" dir="0 0 -1"/>
+        <geom name="floor" type="plane" size="3 3 .08" material="floor"/>
+        <geom name="wall_0" type="box" pos="0 -3.05 .2" size="3.1 0.05 .2" rgba=".38 .55 .62 1"/>
+        <geom name="wall_1" type="box" pos="0 3.05 .2" size="3.1 0.05 .2" rgba=".38 .55 .62 1"/>
+        <geom name="wall_2" type="box" pos="-3.05 0 .2" size="0.05 3 .2" rgba=".38 .55 .62 1"/>
+        <geom name="wall_3" type="box" pos="3.05 0 .2" size="0.05 3 .2" rgba=".38 .55 .62 1"/>
+    </worldbody>
+</mujoco>

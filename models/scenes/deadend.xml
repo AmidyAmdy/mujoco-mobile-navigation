@@ -1,0 +1,11 @@
+<mujoco model="deadend">
+    <include file="../robot.xml"/>
+    <include file="../room.xml"/>
+    <worldbody>
+        <site name="start" pos="-0.2 0 .005" size=".01" rgba="0 0 0 0"/>
+        <site name="goal" type="cylinder" pos="2 0 .005" size=".10 .004" rgba=".25 1 .48 1"/>
+        <geom name="obstacle_0" type="box" pos="0.65 0 .2" size="0.1 0.65 .2" rgba=".88 .50 .24 1"/>
+        <geom name="obstacle_1" type="box" pos="0.05 0.6 .2" size="0.6 0.09 .2" rgba=".88 .50 .24 1"/>
+        <geom name="obstacle_2" type="box" pos="0.05 -0.6 .2" size="0.6 0.09 .2" rgba=".88 .50 .24 1"/>
+    </worldbody>
+</mujoco>

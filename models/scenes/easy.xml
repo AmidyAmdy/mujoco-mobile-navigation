@@ -1,0 +1,10 @@
+<mujoco model="easy">
+    <include file="../robot.xml"/>
+    <include file="../room.xml"/>
+    <worldbody>
+        <site name="start" pos="-2 0 .005" size=".01" rgba="0 0 0 0"/>
+        <site name="goal" type="cylinder" pos="2 0 .005" size=".10 .004" rgba=".25 1 .48 1"/>
+        <geom name="obstacle_0" type="box" pos="-0.6 0.38 .2" size="0.28 0.26 .2" rgba=".88 .50 .24 1"/>
+        <geom name="obstacle_1" type="box" pos="0.9 -1.2 .2" size="0.35 0.32 .2" rgba=".88 .50 .24 1"/>
+    </worldbody>
+</mujoco>

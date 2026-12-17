@@ -1,0 +1,115 @@
+<mujoco>
+    <option timestep="0.002" integrator="implicitfast"/>
+    <visual>
+        <global azimuth="90" elevation="-73"/>
+    </visual>
+    <asset>
+        <texture name="checker" type="2d" builtin="checker" rgb1=".19 .25 .29"
+                 rgb2=".25 .32 .36" width="128" height="128"/>
+        <material name="floor" texture="checker" texrepeat="8 6" reflectance="0"/>
+    </asset>
+    <default>
+        <default class="wheel">
+            <geom type="cylinder" size=".05 .018" mass=".08" friction="1 .005 .0001"
+                  quat=".70710678 .70710678 0 0" rgba=".11 .13 .17 1"/>
+            <joint type="hinge" axis="0 1 0" damping=".002" armature=".0005"/>
+        </default>
+    </default>
+    <worldbody>
+        <body name="base_link" pos="-2 0 .052">
+            <freejoint/>
+            <site name="lidar_00" pos="0 0 .12" zaxis="1.0000000000 0.0000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_01" pos="0 0 .12" zaxis="0.9848077530 0.1736481777 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_02" pos="0 0 .12" zaxis="0.9396926208 0.3420201433 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_03" pos="0 0 .12" zaxis="0.8660254038 0.5000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_04" pos="0 0 .12" zaxis="0.7660444431 0.6427876097 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_05" pos="0 0 .12" zaxis="0.6427876097 0.7660444431 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_06" pos="0 0 .12" zaxis="0.5000000000 0.8660254038 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_07" pos="0 0 .12" zaxis="0.3420201433 0.9396926208 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_08" pos="0 0 .12" zaxis="0.1736481777 0.9848077530 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_09" pos="0 0 .12" zaxis="0.0000000000 1.0000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_10" pos="0 0 .12" zaxis="-0.1736481777 0.9848077530 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_11" pos="0 0 .12" zaxis="-0.3420201433 0.9396926208 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_12" pos="0 0 .12" zaxis="-0.5000000000 0.8660254038 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_13" pos="0 0 .12" zaxis="-0.6427876097 0.7660444431 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_14" pos="0 0 .12" zaxis="-0.7660444431 0.6427876097 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_15" pos="0 0 .12" zaxis="-0.8660254038 0.5000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_16" pos="0 0 .12" zaxis="-0.9396926208 0.3420201433 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_17" pos="0 0 .12" zaxis="-0.9848077530 0.1736481777 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_18" pos="0 0 .12" zaxis="-1.0000000000 0.0000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_19" pos="0 0 .12" zaxis="-0.9848077530 -0.1736481777 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_20" pos="0 0 .12" zaxis="-0.9396926208 -0.3420201433 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_21" pos="0 0 .12" zaxis="-0.8660254038 -0.5000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_22" pos="0 0 .12" zaxis="-0.7660444431 -0.6427876097 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_23" pos="0 0 .12" zaxis="-0.6427876097 -0.7660444431 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_24" pos="0 0 .12" zaxis="-0.5000000000 -0.8660254038 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_25" pos="0 0 .12" zaxis="-0.3420201433 -0.9396926208 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_26" pos="0 0 .12" zaxis="-0.1736481777 -0.9848077530 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_27" pos="0 0 .12" zaxis="-0.0000000000 -1.0000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_28" pos="0 0 .12" zaxis="0.1736481777 -0.9848077530 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_29" pos="0 0 .12" zaxis="0.3420201433 -0.9396926208 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_30" pos="0 0 .12" zaxis="0.5000000000 -0.8660254038 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_31" pos="0 0 .12" zaxis="0.6427876097 -0.7660444431 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_32" pos="0 0 .12" zaxis="0.7660444431 -0.6427876097 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_33" pos="0 0 .12" zaxis="0.8660254038 -0.5000000000 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_34" pos="0 0 .12" zaxis="0.9396926208 -0.3420201433 0" size=".003" rgba="0 0 0 0"/>
+            <site name="lidar_35" pos="0 0 .12" zaxis="0.9848077530 -0.1736481777 0" size=".003" rgba="0 0 0 0"/>
+            <geom name="chassis" type="box" pos="0 0 .045" size=".115 .095 .033"
+                  mass=".55" rgba=".22 .64 .97 1"/>
+            <site name="front" type="box" pos=".084 0 .081" size=".022 .067 .004"
+                  rgba=".95 .98 1 1"/>
+            <geom name="caster" type="sphere" pos="-.096 0 -.034" size=".018"
+                  mass=".02" priority="1" friction=".002 .0001 .0001" rgba=".16 .2 .24 1"/>
+            <body name="left_wheel_body" pos="0 .13 0">
+                <joint name="left_wheel_joint" class="wheel"/>
+                <geom class="wheel"/>
+            </body>
+            <body name="right_wheel_body" pos="0 -.13 0">
+                <joint name="right_wheel_joint" class="wheel"/>
+                <geom class="wheel"/>
+            </body>
+        </body>
+    </worldbody>
+    <actuator>
+        <velocity name="left_wheel" joint="left_wheel_joint" kv=".45"/>
+        <velocity name="right_wheel" joint="right_wheel_joint" kv=".45"/>
+    </actuator>
+    <sensor>
+        <rangefinder name="lidar_00" site="lidar_00"/>
+        <rangefinder name="lidar_01" site="lidar_01"/>
+        <rangefinder name="lidar_02" site="lidar_02"/>
+        <rangefinder name="lidar_03" site="lidar_03"/>
+        <rangefinder name="lidar_04" site="lidar_04"/>
+        <rangefinder name="lidar_05" site="lidar_05"/>
+        <rangefinder name="lidar_06" site="lidar_06"/>
+        <rangefinder name="lidar_07" site="lidar_07"/>
+        <rangefinder name="lidar_08" site="lidar_08"/>
+        <rangefinder name="lidar_09" site="lidar_09"/>
+        <rangefinder name="lidar_10" site="lidar_10"/>
+        <rangefinder name="lidar_11" site="lidar_11"/>
+        <rangefinder name="lidar_12" site="lidar_12"/>
+        <rangefinder name="lidar_13" site="lidar_13"/>
+        <rangefinder name="lidar_14" site="lidar_14"/>
+        <rangefinder name="lidar_15" site="lidar_15"/>
+        <rangefinder name="lidar_16" site="lidar_16"/>
+        <rangefinder name="lidar_17" site="lidar_17"/>
+        <rangefinder name="lidar_18" site="lidar_18"/>
+        <rangefinder name="lidar_19" site="lidar_19"/>
+        <rangefinder name="lidar_20" site="lidar_20"/>
+        <rangefinder name="lidar_21" site="lidar_21"/>
+        <rangefinder name="lidar_22" site="lidar_22"/>
+        <rangefinder name="lidar_23" site="lidar_23"/>
+        <rangefinder name="lidar_24" site="lidar_24"/>
+        <rangefinder name="lidar_25" site="lidar_25"/>
+        <rangefinder name="lidar_26" site="lidar_26"/>
+        <rangefinder name="lidar_27" site="lidar_27"/>
+        <rangefinder name="lidar_28" site="lidar_28"/>
+        <rangefinder name="lidar_29" site="lidar_29"/>
+        <rangefinder name="lidar_30" site="lidar_30"/>
+        <rangefinder name="lidar_31" site="lidar_31"/>
+        <rangefinder name="lidar_32" site="lidar_32"/>
+        <rangefinder name="lidar_33" site="lidar_33"/>
+        <rangefinder name="lidar_34" site="lidar_34"/>
+        <rangefinder name="lidar_35" site="lidar_35"/>
+    </sensor>
+</mujoco>
