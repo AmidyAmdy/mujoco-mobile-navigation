@@ -1,5 +1,3 @@
-"""Differential-drive kinematics shared by both navigation modes."""
-
 import math
 
 
@@ -14,11 +12,6 @@ def wheel_speeds(
     wheel_radius: float = WHEEL_RADIUS_M,
     wheel_track: float = WHEEL_TRACK_M,
 ) -> tuple[float, float]:
-    """Return left and right wheel angular velocities in rad/s.
-
-    The command v is in m/s and omega is in rad/s. Positive omega
-    turns the robot left. Wheel radius and track are in meters.
-    """
     if not math.isfinite(wheel_radius) or wheel_radius <= 0:
         raise ValueError("wheel_radius must be finite and positive")
     if not math.isfinite(wheel_track) or wheel_track <= 0:

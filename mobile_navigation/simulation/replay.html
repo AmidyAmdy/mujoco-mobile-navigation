@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заезд в MuJoCo</title>
+<style>
+  body { margin: 0; background: #10191f; color: #f0f5f7; font: 16px system-ui, sans-serif; }
+  main { max-width: 860px; padding: 24px; margin: auto; }
+  h1 { margin: 0 0 10px; font-size: 24px; }
+  p { color: #b7c9d2; }
+  canvas { width: 100%; display: block; border-radius: 8px; background: #1d2c34; }
+  .controls { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  button { padding: 8px 12px; min-width: 130px; font: inherit; }
+  input { flex: 1; min-width: 60px; }
+  output { min-width: 110px; text-align: right; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="mode"></h1>
+  <p id="result"></p>
+  <canvas id="map" width="880" height="680" aria-label="Вид сверху на сцену и траекторию робота"></canvas>
+  <div class="controls">
+    <button id="play" type="button">Воспроизвести</button>
+    <input id="position" type="range" min="0" value="0" step="1" aria-label="Время симуляции">
+    <output id="time"></output>
+  </div>
+</main>
+<script>
+const run = __REPLAY_DATA__;
+const canvas = document.querySelector("#map");
+const context = canvas.getContext("2d");
+const button = document.querySelector("#play");
+const slider = document.querySelector("#position");
+const last = run.frames.at(-1)[0];
+const scale = 200;
+const point = (x, y) => [canvas.width / 2 + x * scale, canvas.height / 2 - y * scale];
+slider.max = Math.round(last * 1000);
+document.querySelector("#mode").textContent = run.mode === "field" ? "Потенциальные поля" : "A* и Pure Pursuit";
+document.querySelector("#result").textContent =
+  `${run.status} · путь ${run.distance.toFixed(2)} м · до цели ${run.error.toFixed(3)} м`;
+
+function line(points, color, width) {
+  if (points.length < 2) return;
+  context.beginPath();
+  context.moveTo(...points[0]);
+  for (const next of points.slice(1)) context.lineTo(...next);
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.stroke();
+}
+
+function draw(time) {
+  let index = 0;
+  while (index + 1 < run.frames.length && run.frames[index + 1][0] <= time) index++;
+  const [stamp, x, y, yaw, ranges] = run.frames[index];
+  let poseX = x, poseY = y, angle = yaw;
+  if (index + 1 < run.frames.length) {
+    const [nextStamp, nextX, nextY, nextYaw] = run.frames[index + 1];
+    const fraction = (time - stamp) / (nextStamp - stamp);
+    poseX += fraction * (nextX - x);
+    poseY += fraction * (nextY - y);
+    angle += fraction * Math.atan2(Math.sin(nextYaw - yaw), Math.cos(nextYaw - yaw));
+  }
+
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  for (let x = 40; x < canvas.width; x += 50) line([[x, 0], [x, canvas.height]], "#30424d", 1);
+  for (let y = 40; y < canvas.height; y += 50) line([[0, y], [canvas.width, y]], "#30424d", 1);
+  for (const [x, y, halfX, halfY] of run.boxes) {
+    context.fillStyle = "#d87949";
+    context.fillRect(...point(x - halfX, y + halfY), 2 * halfX * scale, 2 * halfY * scale);
+  }
+  line(run.route.map(([x, y]) => point(x, y)), "#bf96f6", 3);
+  line(run.frames.slice(0, index + 1).map((frame) => point(frame[1], frame[2])), "#55b8ee", 2);
+
+  context.beginPath();
+  context.arc(...point(...run.goal), 0.10 * scale, 0, Math.PI * 2);
+  context.fillStyle = "#32c977";
+  context.fill();
+  ranges.forEach((range, ray) => {
+    if (range < 0 || range > 0.9) return;
+    const direction = angle + ray * Math.PI / 18;
+    line([point(poseX, poseY), point(poseX + range * Math.cos(direction), poseY + range * Math.sin(direction))], "#f2cd71", 1);
+  });
+
+  context.save();
+  context.translate(...point(poseX, poseY));
+  context.rotate(-angle);
+  context.fillStyle = "#10191f";
+  context.fillRect(-10, -30, 20, 8);
+  context.fillRect(-10, 22, 20, 8);
+  context.fillStyle = "#55b8ee";
+  context.fillRect(-23, -19, 46, 38);
+  context.fillStyle = "#f0f5f7";
+  context.fillRect(15, -13, 5, 26);
+  context.restore();
+
+  slider.value = Math.round(time * 1000);
+  document.querySelector("#time").textContent = `${time.toFixed(1)} / ${last.toFixed(1)} с`;
+}
+
+let time = 0;
+let playing = false;
+let previous;
+let animation;
+function tick(now) {
+  if (!playing) return;
+  if (previous !== undefined) time = Math.min(last, time + (now - previous) / 1000);
+  previous = now;
+  draw(time);
+  if (time < last) {
+    animation = requestAnimationFrame(tick);
+  } else {
+    playing = false;
+    button.textContent = "Повторить";
+  }
+}
+button.addEventListener("click", () => {
+  playing = !playing;
+  button.textContent = playing ? "Пауза" : "Воспроизвести";
+  if (playing) {
+    if (time === last) time = 0;
+    previous = undefined;
+    animation = requestAnimationFrame(tick);
+  } else {
+    cancelAnimationFrame(animation);
+  }
+});
+slider.addEventListener("input", () => {
+  time = Number(slider.value) / 1000;
+  draw(time);
+});
+draw(0);
+</script>
+</body>
+</html>
